@@ -1,62 +1,36 @@
 # Zylora Examples
 
-Code examples and quickstarts for the [Zylora](https://zylora.dev) serverless GPU platform.
+Working examples for the [Zylora](https://zylora.dev) serverless GPU platform.
 
-## SDKs
+## 1. Deploy a function
 
-| Language | Package | Docs |
-|----------|---------|------|
-| Python | [`zylora`](https://pypi.org/project/zylora/) | [Quickstart →](./python/) |
-| TypeScript / Node.js | [`@zylora/sdk`](https://www.npmjs.com/package/@zylora/sdk) | Coming soon |
+Each folder in `functions/` is a complete project: `zylora.toml` says how to run it, `main.py` holds the code, `requirements.txt` lists
+the libraries.
 
----
-
-## `@zylora.fn` — Decorator API (recommended)
-
-Write a normal Python function, add one decorator, deploy — done.
-
-```
-fn/
-  01_embed.py           Sentence embeddings on a T4
-  02_image_caption.py   Image → caption on an A100
-  03_llm_stream.py      Token streaming from Mistral-7B on an H100
-  04_batch_map.py       Parallel .map() over a list of inputs
-  05_background.py      Fire-and-forget .remote_async() + async fan-out
-  06_always_warm.py     Keep instances hot (min_instances > 0)
-  07_latency_routing.py cost / latency / reliability routing strategies
-```
-
-Jump to → [fn/README.md](./fn/README.md)
-
----
-
-## Python Client API
-
-Lower-level `Zylora()` client — useful when calling functions you don't own
-or when integrating Zylora into an existing codebase.
-
-```
-python/
-  01_hello_gpu.py         Basic sync invocation
-  02_async_invoke.py      Async invocation with asyncio
-  03_streaming.py         Token-by-token SSE streaming
-  04_batch.py             Parallel batch invocation
-  05_background_job.py    Fire-and-forget job with polling
-```
-
-Jump to → [python/README.md](./python/README.md)
-
----
-
-## Prerequisites
-
-All examples assume you have a Zylora account and an API key:
+| Folder | What it does |
+|---|---|
+| [functions/hello](./functions/hello) | The smallest possible function |
+| [functions/embed](./functions/embed) | Text embeddings; deploys as `my-embed-fn`, used by the client examples |
 
 ```bash
-export ZYLORA_API_KEY=zyl_...
+zy login
+cd functions/embed
+zy deploy
+zy invoke my-embed-fn --input '{"text": "hello"}'
 ```
 
-The `fn/` examples also require a deployed function — run `zy deploy <file>` first.
+For speech to text, a chat server (vLLM or llama.cpp) and more, use a template: `zy templates list`, or see
+[zylora-dev/templates](https://github.com/zylora-dev/templates).
 
-Sign up at [zylora.dev](https://zylora.dev).
+## 2. Call it from Python
 
+```bash
+pip install zylora
+export ZYLORA_API_KEY=zy_live_...
+python python/01_hello_gpu.py
+```
+
+See [python/README.md](./python/README.md) for every client example. The TypeScript SDK is
+[`@zylora/sdk`](https://www.npmjs.com/package/@zylora/sdk).
+
+Docs: [docs.zylora.dev](https://docs.zylora.dev)
