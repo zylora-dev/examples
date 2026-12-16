@@ -1,0 +1,7 @@
+[project]
+name = "hello"
+
+[functions.hello]
+entry_point = "main:handler"
+gpu_type = "l4"
+timeout_seconds = 300

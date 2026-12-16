@@ -6,7 +6,7 @@ Runnable examples for the [`zylora`](https://pypi.org/project/zylora/) Python SD
 
 ```bash
 pip install zylora
-export ZYLORA_API_KEY=zyl_...
+export ZYLORA_API_KEY=zy_live_...
 ```
 
 ## Examples
