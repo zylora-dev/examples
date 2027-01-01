@@ -1,0 +1,7 @@
+[project]
+name = "speech"
+
+[functions.speech]
+entry_point = "main:handler"
+gpu_type = "l40s"
+timeout_seconds = 900

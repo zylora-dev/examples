@@ -1,0 +1,65 @@
+{
+  "function": "image-batch",
+  "name": "image-batch",
+  "title": "Batch image generation",
+  "summary": "Makes up to eight pictures from a list of prompts in one call.",
+  "description": "Send a list of up to eight prompts and get back one JPEG for each, in the same order. Width and height can each be 512, 768 or 1024 pixels, and a seed makes a result repeatable. It is meant for the jobs where pictures are wanted in numbers, such as catalogue backgrounds, article headers and variations for a campaign, so that one cold start is shared by the whole list. Check the results before using them, as text inside pictures and hands can come out wrong.",
+  "category": "images",
+  "tags": [
+    "generation",
+    "batch"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompts"
+    ],
+    "properties": {
+      "prompts": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "width": {
+        "type": "integer"
+      },
+      "height": {
+        "type": "integer"
+      },
+      "seed": {
+        "type": "integer"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "images_base64",
+      "count"
+    ],
+    "properties": {
+      "images_base64": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "count": {
+        "type": "integer"
+      }
+    }
+  },
+  "unit": "image",
+  "max_units": 8,
+  "model_name": "Z-Image-Turbo",
+  "model_licence": "Apache-2.0",
+  "example_input": {
+    "prompts": [
+      "a red ceramic mug on a wooden desk, soft morning light",
+      "a paper boat on still water, overhead view"
+    ]
+  },
+  "licence_confirmed": true,
+  "units_field": "count"
+}

@@ -25,7 +25,8 @@
     "required": [
       "image_base64",
       "width",
-      "height"
+      "height",
+      "images"
     ],
     "properties": {
       "image_base64": {
@@ -35,6 +36,9 @@
         "type": "integer"
       },
       "height": {
+        "type": "integer"
+      },
+      "images": {
         "type": "integer"
       }
     }
@@ -46,5 +50,6 @@
   "example_input": {
     "url": "https://raw.githubusercontent.com/python-pillow/Pillow/main/Tests/images/hopper.png"
   },
-  "licence_confirmed": true
+  "licence_confirmed": true,
+  "units_field": "images"
 }
