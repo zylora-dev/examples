@@ -1,0 +1,50 @@
+{
+  "function": "remove-background",
+  "name": "remove-background",
+  "title": "Background removal",
+  "summary": "Cuts the subject out of a photograph and returns a transparent PNG.",
+  "description": "Send a link to a photograph and get back a PNG in which everything but the subject is transparent. It is made for product catalogues, profile pictures and design pipelines that process many images, and it holds up well on hair, fur, glass edges and thin parts that simple colour keying loses. Images of up to 20 MB and 16 million pixels are accepted, and the result has the same size as the original. The model decides what the subject is, so a picture with several equally prominent things may keep more or less than you expected.",
+  "category": "images",
+  "tags": [
+    "background",
+    "cutout"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "image_base64",
+      "width",
+      "height"
+    ],
+    "properties": {
+      "image_base64": {
+        "type": "string"
+      },
+      "width": {
+        "type": "integer"
+      },
+      "height": {
+        "type": "integer"
+      }
+    }
+  },
+  "unit": "image",
+  "max_units": 1,
+  "model_name": "BiRefNet",
+  "model_licence": "MIT",
+  "example_input": {
+    "url": "https://raw.githubusercontent.com/python-pillow/Pillow/main/Tests/images/hopper.png"
+  },
+  "licence_confirmed": true
+}

@@ -1,0 +1,62 @@
+{
+  "function": "transcribe",
+  "name": "transcribe",
+  "title": "Transcription with speaker labels",
+  "summary": "Turns a recording into text with a speaker label and a time for every turn.",
+  "description": "Send a link to a recording and get the full text, split into turns with a start time, an end time and a speaker label. It handles meetings, interviews, sales calls, podcasts and lectures in many languages. Long files are processed in one call, so there is no need to cut the audio first, and silence is skipped. Recordings of up to two hours and 200 MB are accepted. Say how many people speak if you know it, which makes the labels steadier. Speaker labels are worked out from the sound of each voice, so people who sound very alike can be merged, and very short replies take the label of the turn next to them.",
+  "category": "speech",
+  "tags": [
+    "transcription",
+    "speakers"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "url"
+    ],
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "language": {
+        "type": "string"
+      },
+      "speakers": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "text",
+      "segments",
+      "duration_seconds"
+    ],
+    "properties": {
+      "text": {
+        "type": "string"
+      },
+      "segments": {
+        "type": "array"
+      },
+      "language": {
+        "type": "string"
+      },
+      "duration_seconds": {
+        "type": "integer"
+      }
+    }
+  },
+  "unit": "second",
+  "units_field": "duration_seconds",
+  "max_units": 7200,
+  "model_name": "whisper-large-v3-turbo + spkrec-ecapa-voxceleb",
+  "model_licence": "MIT; Apache-2.0",
+  "example_input": {
+    "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/tests/data/jfk.flac"
+  },
+  "licence_confirmed": true
+}

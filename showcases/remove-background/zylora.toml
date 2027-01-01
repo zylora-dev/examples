@@ -1,0 +1,7 @@
+[project]
+name = "remove-background"
+
+[functions.remove-background]
+entry_point = "main:handler"
+gpu_type = "l40s"
+timeout_seconds = 900
