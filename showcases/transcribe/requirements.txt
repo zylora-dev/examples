@@ -1,0 +1,10 @@
+faster-whisper>=1.1,<2
+av>=13,<14.3
+nvidia-cublas-cu12
+nvidia-cudnn-cu12>=9,<10
+torch==2.6.0
+torchaudio==2.6.0
+speechbrain==1.0.3
+huggingface_hub<1.0
+scikit-learn>=1.5,<2
+requests
