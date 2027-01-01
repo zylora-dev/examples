@@ -49,4 +49,5 @@ def handler(url: str) -> dict:
         "image_base64": base64.b64encode(out.getvalue()).decode(),
         "width": image.width,
         "height": image.height,
+        "images": 1,
     }

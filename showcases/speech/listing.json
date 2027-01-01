@@ -1,0 +1,57 @@
+{
+  "function": "speech",
+  "name": "speech",
+  "title": "Text to speech",
+  "summary": "Turns up to 5,000 characters of English text into a natural sounding WAV file.",
+  "description": "Send English text and get back a WAV recording at 24 kHz. Five voices are offered, American and British, female and male, and the speed can be set from half to double. It is made for narration, product videos, accessibility features and reading long articles aloud, and one call takes up to 5,000 characters. Names and rare words are sometimes pronounced the way they are spelt, so listen to the result before publishing it.",
+  "category": "speech",
+  "tags": [
+    "tts",
+    "voice"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string"
+      },
+      "voice": {
+        "type": "string"
+      },
+      "speed": {
+        "type": "number"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "audio_base64",
+      "seconds",
+      "characters"
+    ],
+    "properties": {
+      "audio_base64": {
+        "type": "string"
+      },
+      "seconds": {
+        "type": "number"
+      },
+      "characters": {
+        "type": "integer"
+      }
+    }
+  },
+  "unit": "thousand_chars",
+  "max_units": 5,
+  "model_name": "Kokoro-82M",
+  "model_licence": "Apache-2.0",
+  "example_input": {
+    "text": "Zylora runs your Python on a GPU and bills you by the second. This sentence was spoken by a model."
+  },
+  "licence_confirmed": true,
+  "units_field": "characters"
+}

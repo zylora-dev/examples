@@ -1,0 +1,7 @@
+[project]
+name = "upscale"
+
+[functions.upscale]
+entry_point = "main:handler"
+gpu_type = "l40s"
+timeout_seconds = 900
